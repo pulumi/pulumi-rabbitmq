@@ -21,10 +21,12 @@ namespace Pulumi.RabbitMQ.Outputs
         /// <summary>
         /// Whether to add `x-shovelled` headers to shovelled messages.
         /// </summary>
+        [Obsolete(@"use DestinationAddForwardHeaders instead")]
         public readonly bool? AddForwardHeaders;
         /// <summary>
         /// Determines when (if ever) the shovel should delete itself. Possible values are: `Never`, `queue-length` or an integer.
         /// </summary>
+        [Obsolete(@"use SourceDeleteAfter instead")]
         public readonly string? DeleteAfter;
         /// <summary>
         /// Whether to add `x-shovelled` headers to shovelled messages.
@@ -76,6 +78,7 @@ namespace Pulumi.RabbitMQ.Outputs
         /// <summary>
         /// The maximum number of unacknowledged messages copied over a shovel at any one time.
         /// </summary>
+        [Obsolete(@"use SourcePrefetchCount instead")]
         public readonly int? PrefetchCount;
         /// <summary>
         /// The duration in seconds to reconnect to a broker after disconnected.
@@ -171,8 +174,12 @@ namespace Pulumi.RabbitMQ.Outputs
             string sourceUri)
         {
             AckMode = ackMode;
+#pragma warning disable CS0618
             AddForwardHeaders = addForwardHeaders;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             DeleteAfter = deleteAfter;
+#pragma warning restore CS0618
             DestinationAddForwardHeaders = destinationAddForwardHeaders;
             DestinationAddTimestampHeader = destinationAddTimestampHeader;
             DestinationAddress = destinationAddress;
@@ -185,7 +192,9 @@ namespace Pulumi.RabbitMQ.Outputs
             DestinationQueue = destinationQueue;
             DestinationQueueArguments = destinationQueueArguments;
             DestinationUri = destinationUri;
+#pragma warning disable CS0618
             PrefetchCount = prefetchCount;
+#pragma warning restore CS0618
             ReconnectDelay = reconnectDelay;
             SourceAddress = sourceAddress;
             SourceDeleteAfter = sourceDeleteAfter;

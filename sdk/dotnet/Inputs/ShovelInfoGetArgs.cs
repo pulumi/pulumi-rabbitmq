@@ -23,12 +23,14 @@ namespace Pulumi.RabbitMQ.Inputs
         /// Whether to add `x-shovelled` headers to shovelled messages.
         /// </summary>
         [Input("addForwardHeaders")]
+        [Obsolete(@"use DestinationAddForwardHeaders instead")]
         public Input<bool>? AddForwardHeaders { get; set; }
 
         /// <summary>
         /// Determines when (if ever) the shovel should delete itself. Possible values are: `Never`, `queue-length` or an integer.
         /// </summary>
         [Input("deleteAfter")]
+        [Obsolete(@"use SourceDeleteAfter instead")]
         public Input<string>? DeleteAfter { get; set; }
 
         /// <summary>
@@ -129,6 +131,7 @@ namespace Pulumi.RabbitMQ.Inputs
         /// The maximum number of unacknowledged messages copied over a shovel at any one time.
         /// </summary>
         [Input("prefetchCount")]
+        [Obsolete(@"use SourcePrefetchCount instead")]
         public Input<int>? PrefetchCount { get; set; }
 
         /// <summary>
